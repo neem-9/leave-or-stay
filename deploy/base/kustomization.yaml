@@ -11,4 +11,4 @@ resources:
 images:
   - name: churn-api
     newName: ghcr.io/neem-9/leave-or-stay
-    newTag: "this-tag-does-not-exist"
+    newTag: "051caabf9779fe658845e377eaf4fb09b05d954e"
