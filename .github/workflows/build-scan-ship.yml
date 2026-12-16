@@ -4,6 +4,14 @@ on:
   pull_request:
   push:
     branches: [main]
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "data/**"
+      - "artifacts/**"
+      - "requirements*.txt"
+      - "Dockerfile"
+      - ".github/workflows/build-scan-ship.yml"
 
 permissions:
   contents: read
@@ -44,7 +52,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Build image
-        run: docker build -t "$IMAGE:${{ github.sha }}" .
+        run: docker build --build-arg GIT_SHA="${{ github.sha }}" -t "$IMAGE:${{ github.sha }}" .
 
       - name: Scan image with Trivy
         uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # v0.35.0
