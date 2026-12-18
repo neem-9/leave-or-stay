@@ -1,4 +1,7 @@
-import base64, json, os, urllib.request
+import base64
+import json
+import os
+import urllib.request
 
 BASE = "http://localhost:3000"
 USER = "admin"
