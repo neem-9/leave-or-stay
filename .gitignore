@@ -14,3 +14,5 @@ mlflow.db
 mlruns/
 mlartifacts/
 reports/
+
+llm/.env
