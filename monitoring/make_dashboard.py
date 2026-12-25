@@ -55,6 +55,11 @@ panels = [
     panel(4, "Prediction distribution",
           'sum by (le) (rate(churn_prediction_probability_bucket[5m]))',
           12, 8, kind="bargauge", legend="le={{le}}", instant=True),
+    panel(5, "LLM tokens per second",
+          'sum(rate(llm_generation_tokens_total[1m]))', 0, 16, legend="generated"),
+    panel(6, "LLM request latency p95 (s)",
+          'histogram_quantile(0.95, sum by (le) (rate(llm_request_latency_seconds_bucket[5m])))',
+          12, 16, unit="s", legend="p95"),
 ]
 
 dash = {"uid": "churn-api-overview", "title": "churn-api-overview", "panels": panels,
